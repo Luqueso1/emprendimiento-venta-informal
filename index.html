@@ -3,107 +3,231 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>De la venta informal al emprendimiento</title>
-  <meta name="description" content="Apoyo para personas que hacen venta informal en Colombia y quieren crear su emprendimiento. Bogotá, La Vega y más.">
+  <title>La venta informal en Colombia: contexto, retos y rutas hacia el emprendimiento</title>
+  <meta name="description" content="Trabajo universitario sobre la venta informal en Colombia, con foco en Bogotá y La Vega, los espacios de venta como la Feria de la Mujer y las rutas de apoyo para formalizar un emprendimiento.">
   <style>
-    :root { --primary:#1f6f5c; --accent:#f2a541; --bg:#faf8f4; --text:#222; --muted:#5b5b5b; }
+    :root { --primary:#1f6f5c; --accent:#f2a541; --bg:#faf8f4; --text:#222; --muted:#5b5b5b; --soft:#eef6f3; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    header, section { padding: 56px 20px; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    header { background: linear-gradient(135deg, var(--primary), #134a3d); color:#fff; padding: 64px 20px; }
     .wrap { max-width: 980px; margin: 0 auto; }
-    header { background: var(--primary); color:#fff; text-align:center; }
-    header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
-    header p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 24px; opacity:.95; }
-    .btn { display:inline-block; background:var(--accent); color:#222; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:700; }
-    h2 { font-size: 1.7rem; margin-bottom: 16px; color: var(--primary); }
-    .grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
-    .card { background:#fff; border-radius:12px; padding:22px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-    .card h3 { font-size:1.1rem; margin-bottom:8px; color: var(--primary); }
-    .card p { color: var(--muted); font-size: .97rem; }
-    .steps { counter-reset: step; list-style:none; }
-    .steps li { counter-increment: step; background:#fff; border-radius:12px; padding:18px 20px 18px 64px; margin-bottom:14px; position:relative; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
-    .steps li::before { content: counter(step); position:absolute; left:18px; top:16px; width:34px; height:34px; border-radius:50%; background:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; }
-    .steps li strong { display:block; margin-bottom:4px; }
-    .places { background: #eef6f3; }
-    .places ul { list-style:none; display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
-    .places li { background:#fff; padding:14px 16px; border-radius:10px; border-left:4px solid var(--primary); }
-    .cta { background: var(--accent); text-align:center; }
-    .cta h2 { color:#222; }
-    .cta p { max-width:640px; margin: 0 auto 20px; }
-    .btn-dark { background: var(--primary); color:#fff; }
-    footer { text-align:center; color: var(--muted); font-size:.9rem; padding: 24px 20px; }
-    .nota { font-size:.85rem; color:#7a6a3a; }
+    section { padding: 52px 20px; }
+    section:nth-of-type(even) { background:#fff; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height:1.2; margin-bottom: 14px; }
+    h2 { font-size: 1.75rem; color: var(--primary); margin-bottom: 14px; }
+    h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
+    p { margin-bottom: 12px; }
+    .lead { font-size: 1.12rem; max-width: 760px; opacity:.95; }
+    .meta { font-size:.9rem; opacity:.85; margin-top: 18px; }
+    .toc { display:flex; flex-wrap:wrap; gap:10px; margin-top: 22px; }
+    .toc a { color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:6px 14px; font-size:.92rem; }
+    .grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); margin-top: 18px; }
+    .card { background:#fff; border-radius:12px; padding:20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .card svg { width:100%; height:auto; border-radius:8px; margin-bottom:12px; }
+    .fig { margin: 22px 0; }
+    .fig svg { width:100%; height:auto; border-radius:12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    figcaption { font-size:.88rem; color: var(--muted); margin-top:6px; }
+    .stats { display:grid; gap:14px; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); margin: 18px 0; }
+    .stat { background: var(--soft); border-left: 4px solid var(--primary); padding: 14px 16px; border-radius:10px; }
+    .stat strong { display:block; font-size:1.6rem; color: var(--primary); }
+    .steps { list-style:none; counter-reset: step; }
+    .steps li { counter-increment: step; background:#fff; border-radius:12px; padding:16px 18px 16px 62px; margin-bottom:12px; position:relative; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    .steps li::before { content: counter(step); position:absolute; left:16px; top:14px; width:34px; height:34px; border-radius:50%; background:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .note { background:#fff8ea; border-left:4px solid var(--accent); padding:14px 18px; border-radius:8px; font-size:.95rem; margin: 18px 0; }
+    .places { background: var(--soft); }
+    table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; font-size:.95rem; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #e6e6e6; vertical-align:top; }
+    th { background: var(--primary); color:#fff; }
+    ol.refs { padding-left: 20px; font-size: .93rem; }
+    ol.refs li { margin-bottom: 8px; }
+    ol.refs a { color: var(--primary); word-break: break-all; }
+    footer { text-align:center; color: var(--muted); font-size:.9rem; padding: 26px 20px; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="wrap">
-      <h1>¿Vendes en la calle y quieres crecer?</h1>
-      <p>Te ayudamos a convertir tu venta informal en un emprendimiento con bases sólidas: ideas claras, pasos concretos y apoyo para empezar.</p>
-      <a class="btn" href="#contacto">Quiero orientación</a>
+      <h1>La venta informal en Colombia: contexto, retos y rutas hacia el emprendimiento</h1>
+      <p class="lead">Trabajo universitario sobre el comercio callejero en Colombia, con énfasis en Bogotá y La Vega, los espacios de venta que existen para estas personas y las rutas de apoyo para convertir una venta informal en un emprendimiento formal.</p>
+      <p class="meta">Trabajo académico · Colombia · 2026</p>
+      <nav class="toc">
+        <a href="#introduccion">Introducción</a>
+        <a href="#concepto">Concepto</a>
+        <a href="#bogota">Bogotá y La Vega</a>
+        <a href="#espacios">Espacios de venta</a>
+        <a href="#formalizacion">Del informal al formal</a>
+        <a href="#conclusiones">Conclusiones</a>
+        <a href="#referencias">Referencias</a>
+      </nav>
     </div>
   </header>
 
-  <section>
+  <!-- 1. INTRODUCCIÓN -->
+  <section id="introduccion">
     <div class="wrap">
-      <h2>¿Qué encuentras aquí?</h2>
+      <h2>1. Introducción</h2>
+      <p>La venta informal es una de las formas más visibles de la economía urbana en Colombia. Miles de personas venden productos en calles, plazas y ferias sin estar registradas como empresas ni, en muchos casos, como contribuyentes. Para muchas familias es la principal fuente de ingreso.</p>
+      <p>Este trabajo busca explicar qué es la venta informal, cómo se presenta en Bogotá y en La Vega (Cundinamarca), qué espacios de venta ofrece el Estado y qué pasos existen para que quien vende en la informalidad pueda avanzar hacia un emprendimiento con reconocimiento legal.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 800 300" role="img" aria-label="Ilustración de una calle con puestos de venta">
+          <rect width="800" height="300" fill="#dff0ea"/>
+          <rect y="230" width="800" height="70" fill="#9aa6a0"/>
+          <rect x="60" y="120" width="170" height="110" fill="#f2a541"/>
+          <polygon points="50,120 240,120 220,90 70,90" fill="#1f6f5c"/>
+          <rect x="90" y="150" width="110" height="20" fill="#fff"/>
+          <circle cx="110" cy="195" r="14" fill="#e76f51"/><circle cx="150" cy="195" r="14" fill="#8ab17d"/><circle cx="190" cy="195" r="14" fill="#e9c46a"/>
+          <rect x="320" y="110" width="170" height="120" fill="#e9c46a"/>
+          <polygon points="310,110 500,110 480,80 330,80" fill="#c44536"/>
+          <rect x="350" y="150" width="110" height="20" fill="#fff"/>
+          <rect x="350" y="180" width="60" height="50" fill="#264653"/>
+          <rect x="580" y="130" width="150" height="100" fill="#8ab17d"/>
+          <polygon points="570,130 740,130 720,100 590,100" fill="#264653"/>
+          <circle cx="620" cy="175" r="16" fill="#fff"/><circle cx="670" cy="175" r="16" fill="#fff"/>
+          <text x="400" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" fill="#1f6f5c">Venta informal en la calle</text>
+        </svg>
+        <figcaption>Ilustración propia: puestos de venta en vía pública. No es una fotografía.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. CONCEPTO -->
+  <section id="concepto">
+    <div class="wrap">
+      <h2>2. ¿Qué es la venta informal?</h2>
+      <p>Se entiende por venta informal la actividad comercial que se realiza sin registro mercantil, sin RUT vigente o fuera de los canales formales de comercio, generalmente en espacio público o en puestos no autorizados. Puede ser ambulante (se desplaza), estacionaria (se queda en un punto fijo) o en ferias temporales.</p>
+      <div class="grid">
+        <div class="card"><h3>Ambulante</h3><p>Quien recorre calles o transporte público vendiendo productos.</p></div>
+        <div class="card"><h3>Estacionaria</h3><p>Quien tiene un puesto fijo en la vía pública o en un andén.</p></div>
+        <div class="card"><h3>En ferias</h3><p>Quien participa en ferias o jornadas temporales organizadas por la ciudad.</p></div>
+      </div>
+      <div class="note"><strong>Nota:</strong> la informalidad no es solo un problema de ilegalidad. Para muchas personas es una estrategia de supervivencia ante la falta de empleo formal, y muchas veces es el punto de partida de un negocio.</div>
+    </div>
+  </section>
+
+  <!-- 3. BOGOTÁ Y LA VEGA -->
+  <section id="bogota">
+    <div class="wrap">
+      <h2>3. Bogotá y La Vega</h2>
+      <p>Bogotá concentra una gran cantidad de vendedores informales. Según la Alcaldía, más de 10.000 vendedores informales de la ciudad viven en situación de vulnerabilidad, lo que ha llevado a programas de la administración distrital para acompañar su tránsito a la formalidad.</p>
+      <div class="stats">
+        <div class="stat"><strong>54,3 %</strong>de los vendedores informales de Bogotá son mujeres (2026).</div>
+        <div class="stat"><strong>+10.000</strong>vendedores informales en vulnerabilidad en Bogotá.</div>
+        <div class="stat"><strong>89,5 %</strong>de microemprendimientos sin registro en Cámara de Comercio (DANE 2023, citado en un estudio sobre Girardot).</div>
+      </div>
+      <p>La Vega, en Cundinamarca, hace parte del mismo entorno económico de la sabana. Allí la venta en ferias y espacios comunitarios es una alternativa para quienes buscan darse a conocer sin un local propio.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 800 260" role="img" aria-label="Gráfica de barras ilustrativa">
+          <rect width="800" height="260" fill="#fff"/>
+          <text x="400" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#1f6f5c">Participación de mujeres en la venta informal de Bogotá</text>
+          <rect x="200" y="200" width="150" height="40" fill="#f2a541"/><text x="275" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18">45,7 % hombres</text>
+          <rect x="450" y="90" width="150" height="150" fill="#1f6f5c"/><text x="525" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18">54,3 % mujeres</text>
+          <line x1="150" y1="240" x2="650" y2="240" stroke="#999"/>
+        </svg>
+        <figcaption>Gráfica elaborada con los porcentajes publicados por la Alcaldía de Bogotá (2026). Escala ilustrativa.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. ESPACIOS DE VENTA -->
+  <section id="espacios" class="places">
+    <div class="wrap">
+      <h2>4. Espacios de venta y apoyo</h2>
+      <p>La Alcaldía de Bogotá, a través del IPES (Instituto para la Economía Social), organiza espacios para que los vendedores informales vendan de forma organizada. Uno de los más conocidos es la <strong>Feria de la Mujer</strong>, dirigida especialmente a mujeres emprendedoras, que se realiza en distintas localidades de la ciudad.</p>
       <div class="grid">
         <div class="card">
-          <h3>Orientación inicial</h3>
-          <p>Entiende qué necesitas para pasar de vender por tu cuenta a tener un negocio registrado.</p>
+          <svg viewBox="0 0 300 180" role="img" aria-label="Ilustración de stand de feria">
+            <rect width="300" height="180" fill="#eef6f3"/>
+            <polygon points="30,60 270,60 255,35 45,35" fill="#c44536"/>
+            <rect x="50" y="60" width="200" height="90" fill="#fff" stroke="#1f6f5c" stroke-width="3"/>
+            <rect x="110" y="100" width="80" height="50" fill="#f2a541"/>
+          </svg>
+          <h3>Feria de la Mujer</h3>
+          <p>Espacio de venta temporal para mujeres emprendedoras, con apoyo de la Alcaldía.</p>
         </div>
         <div class="card">
-          <h3>Pasos claros</h3>
-          <p>Una ruta sencilla, sin tecnicismos, para formalizar tu actividad a tu ritmo.</p>
+          <svg viewBox="0 0 300 180" role="img" aria-label="Ilustración de kiosco">
+            <rect width="300" height="180" fill="#eef6f3"/>
+            <rect x="80" y="70" width="140" height="90" fill="#e9c46a"/>
+            <polygon points="70,70 230,70 210,45 90,45" fill="#1f6f5c"/>
+          </svg>
+          <h3>Kioscos y puntos comerciales</h3>
+          <p>Puntos fijos de venta gestionados por el IPES para vendedores que buscan estabilidad.</p>
         </div>
         <div class="card">
-          <h3>Espacios para vender</h3>
-          <p>Información sobre ferias y espacios de comercio donde puedes mostrar tu producto.</p>
-        </div>
-        <div class="card">
-          <h3>Acompañamiento</h3>
-          <p>Un lugar donde puedes preguntar sin pena y recibir apoyo de personas que ya lo han recorrido.</p>
+          <svg viewBox="0 0 300 180" role="img" aria-label="Ilustración de jornada de servicios">
+            <rect width="300" height="180" fill="#eef6f3"/>
+            <circle cx="150" cy="70" r="30" fill="#f2a541"/>
+            <rect x="110" y="105" width="80" height="50" rx="10" fill="#264653"/>
+          </svg>
+          <h3>Jornadas de servicios</h3>
+          <p>Como la "MegaRuta de Servicios", con trámites y orientación en varias localidades.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="background:#fff;">
+  <!-- 5. FORMALIZACIÓN -->
+  <section id="formalizacion">
     <div class="wrap">
-      <h2>Cómo empezar</h2>
+      <h2>5. Del informal al formal: pasos generales</h2>
+      <p>Un vendedor informal que quiera formalizar su actividad suele seguir una secuencia parecida. Los requisitos y costos pueden variar según la ciudad y la actividad, así que lo siguiente es una guía general:</p>
       <ol class="steps">
-        <li><strong>Cuéntanos qué vendes</strong>Producto o servicio, dónde lo vendes y desde cuándo.</li>
-        <li><strong>Define tu idea de emprendimiento</strong>Qué quieres que sea tu negocio dentro de uno o dos años.</li>
-        <li><strong>Revisa los requisitos básicos</strong>Registro, impuestos y permisos según tu actividad y ciudad.</li>
-        <li><strong>Busca tu primer espacio</strong>Ferias, mercados y puntos de venta para validar tu producto.</li>
-        <li><strong>Crece con apoyo</strong>Seguimiento, consejos y una comunidad de emprendedores que empezaron igual que tú.</li>
+        <li><strong>Definir la actividad económica</strong>Describir qué vende para asignar la actividad correcta según la clasificación CIIU que usa la DIAN.</li>
+        <li><strong>Verificar el nombre en la Cámara de Comercio</strong>Confirmar que el nombre del negocio no esté tomado.</li>
+        <li><strong>Tramitar el RUT en la DIAN</strong>El Registro Único Tributario identifica al contribuyente ante el Estado. Se puede gestionar en la DIAN o a través de la Ventanilla Única Empresarial (VUE).</li>
+        <li><strong>Registrar el establecimiento en la Cámara de Comercio</strong>Inscribir el negocio en el registro mercantil de la jurisdicción donde se ejerce la actividad. Tiene un costo que depende de la ubicación.</li>
+        <li><strong>Revisar obligaciones tributarias y permisos</strong>Según la actividad, puede haber obligaciones de impuestos y permisos locales.</li>
       </ol>
+      <div class="note"><strong>Importante:</strong> esta secuencia es orientativa. Confirmar siempre en la <a href="https://micrositios.dian.gov.co/ruta-de-la-formalizacion/pasos-de-la-formalizacion/">ruta de formalización de la DIAN</a> y en la Cámara de Comercio correspondiente.</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 800 200" role="img" aria-label="Ruta de formalización en cinco pasos">
+          <rect width="800" height="200" fill="#fff"/>
+          <line x1="90" y1="100" x2="710" y2="100" stroke="#1f6f5c" stroke-width="6"/>
+          <g font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">
+            <circle cx="90" cy="100" r="28" fill="#f2a541"/><text x="90" y="106" font-size="20" font-weight="700">1</text><text x="90" y="160">Actividad</text>
+            <circle cx="260" cy="100" r="28" fill="#f2a541"/><text x="260" y="106" font-size="20" font-weight="700">2</text><text x="260" y="160">Nombre</text>
+            <circle cx="430" cy="100" r="28" fill="#f2a541"/><text x="430" y="106" font-size="20" font-weight="700">3</text><text x="430" y="160">RUT</text>
+            <circle cx="600" cy="100" r="28" fill="#f2a541"/><text x="600" y="106" font-size="20" font-weight="700">4</text><text x="600" y="160">Registro</text>
+            <circle cx="710" cy="100" r="28" fill="#1f6f5c"/><text x="710" y="106" font-size="20" font-weight="700" fill="#fff">5</text>
+          </g>
+        </svg>
+        <figcaption>Ilustración propia del orden general de los pasos.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="places">
+  <!-- 6. CONCLUSIONES -->
+  <section id="conclusiones">
     <div class="wrap">
-      <h2>Lugares de referencia</h2>
-      <ul>
-        <li><strong>Bogotá</strong><br>Espacios de comercio y ferias para pequeños emprendedores.</li>
-        <li><strong>La Vega (Cundinamarca)</strong><br>Ferias como la Feria de la Mujer, donde se puede vender y empezar a darse a conocer.</li>
-        <li><strong>Otras ciudades</strong><br>La ruta es parecida; consultamos contigo según tu lugar.</li>
-      </ul>
-      <p class="nota" style="margin-top:14px;">Información orientativa. Verifica fechas, requisitos y ubicaciones antes de asistir.</p>
+      <h2>6. Conclusiones</h2>
+      <p>La venta informal en Colombia es una realidad social y económica que no desaparecerá solo con sanciones. Los datos de Bogotá muestran que una parte importante de quienes venden en la calle son mujeres y que muchos no tienen registro formal. Los espacios como la Feria de la Mujer y los programas del IPES son una vía para darle visibilidad y estabilidad a esas ventas.</p>
+      <p>Para que una venta informal se convierta en un emprendimiento, se requieren pasos concretos (RUT, registro en Cámara de Comercio, obligaciones tributarias) y acompañamiento. La clave es que la ruta sea clara y accesible para quien empieza.</p>
     </div>
   </section>
 
-  <section class="cta" id="contacto">
+  <!-- 7. REFERENCIAS -->
+  <section id="referencias" class="places">
     <div class="wrap">
-      <h2>¿Empezamos?</h2>
-      <p>Escríbenos y cuéntanos tu caso. Te orientamos según tu situación.</p>
-      <a class="btn btn-dark" href="#">Contactar (pendiente de configurar)</a>
+      <h2>7. Referencias</h2>
+      <ol class="refs">
+        <li>Alcaldía de Bogotá. "Más de 10.000 vendedores informales en Bogotá viven en vulnerabilidad: alcaldía Galán lanza ruta hacia la formalidad". <a href="https://bogota.gov.co/en/node/295766">https://bogota.gov.co/en/node/295766</a></li>
+        <li>Alcaldía de Bogotá. "Feria de la Mujer: Vendedoras informales son las protagonistas". <a href="https://bogota.gov.co/en/node/38370">https://bogota.gov.co/en/node/38370</a></li>
+        <li>Alcaldía de Bogotá. "Bogotá abre espacio de diálogo sobre el rol de las mujeres en las ventas informales" (2026). <a href="https://bogota.gov.co/mi-ciudad/desarrollo-economico/dialogo-vendedoras-informales-en-bogota-jueves-28-de-mayo-2026">enlace</a></li>
+        <li>Alcaldía de Bogotá. "'MegaRuta de Servicios' para vendedores informales". <a href="https://bogota.gov.co/en/node/270284">https://bogota.gov.co/en/node/270284</a></li>
+        <li>DIAN. "Ruta de la formalización". <a href="https://micrositios.dian.gov.co/ruta-de-la-formalizacion/pasos-de-la-formalizacion/">https://micrositios.dian.gov.co/ruta-de-la-formalizacion/pasos-de-la-formalizacion/</a></li>
+        <li>Alcaldía de Bogotá. "¿Quieres abrir una empresa en Bogotá? Sigue este paso a paso". <a href="https://bogota.gov.co/mi-ciudad/desarrollo-economico/paso-paso-para-constituir-una-empresa-en-bogota">enlace</a></li>
+        <li>Documento CONPES DC 32 sobre vendedores informales. <a href="https://www.sdp.gov.co/sites/default/files/decretos-conpes/doc_conpes_dc_32_pp_vinformales.pdf">https://www.sdp.gov.co/sites/default/files/decretos-conpes/doc_conpes_dc_32_pp_vinformales.pdf</a></li>
+      </ol>
+      <p class="note" style="margin-top:16px;">Las cifras y datos provienen de las fuentes citadas. Revisar la vigencia de cada dato antes de entregar el trabajo.</p>
     </div>
   </section>
 
   <footer>
-    <p>De la venta informal al emprendimiento · Colombia</p>
+    <p>La venta informal en Colombia · Trabajo universitario · Bogotá y La Vega</p>
   </footer>
 
 </body>
