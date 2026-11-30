@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De la venta informal al emprendimiento</title>
+  <meta name="description" content="Apoyo para personas que hacen venta informal en Colombia y quieren crear su emprendimiento. Bogotá, La Vega y más.">
+  <style>
+    :root { --primary:#1f6f5c; --accent:#f2a541; --bg:#faf8f4; --text:#222; --muted:#5b5b5b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header, section { padding: 56px 20px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header { background: var(--primary); color:#fff; text-align:center; }
+    header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
+    header p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 24px; opacity:.95; }
+    .btn { display:inline-block; background:var(--accent); color:#222; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:700; }
+    h2 { font-size: 1.7rem; margin-bottom: 16px; color: var(--primary); }
+    .grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
+    .card { background:#fff; border-radius:12px; padding:22px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    .card h3 { font-size:1.1rem; margin-bottom:8px; color: var(--primary); }
+    .card p { color: var(--muted); font-size: .97rem; }
+    .steps { counter-reset: step; list-style:none; }
+    .steps li { counter-increment: step; background:#fff; border-radius:12px; padding:18px 20px 18px 64px; margin-bottom:14px; position:relative; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    .steps li::before { content: counter(step); position:absolute; left:18px; top:16px; width:34px; height:34px; border-radius:50%; background:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .steps li strong { display:block; margin-bottom:4px; }
+    .places { background: #eef6f3; }
+    .places ul { list-style:none; display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
+    .places li { background:#fff; padding:14px 16px; border-radius:10px; border-left:4px solid var(--primary); }
+    .cta { background: var(--accent); text-align:center; }
+    .cta h2 { color:#222; }
+    .cta p { max-width:640px; margin: 0 auto 20px; }
+    .btn-dark { background: var(--primary); color:#fff; }
+    footer { text-align:center; color: var(--muted); font-size:.9rem; padding: 24px 20px; }
+    .nota { font-size:.85rem; color:#7a6a3a; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <h1>¿Vendes en la calle y quieres crecer?</h1>
+      <p>Te ayudamos a convertir tu venta informal en un emprendimiento con bases sólidas: ideas claras, pasos concretos y apoyo para empezar.</p>
+      <a class="btn" href="#contacto">Quiero orientación</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>¿Qué encuentras aquí?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Orientación inicial</h3>
+          <p>Entiende qué necesitas para pasar de vender por tu cuenta a tener un negocio registrado.</p>
+        </div>
+        <div class="card">
+          <h3>Pasos claros</h3>
+          <p>Una ruta sencilla, sin tecnicismos, para formalizar tu actividad a tu ritmo.</p>
+        </div>
+        <div class="card">
+          <h3>Espacios para vender</h3>
+          <p>Información sobre ferias y espacios de comercio donde puedes mostrar tu producto.</p>
+        </div>
+        <div class="card">
+          <h3>Acompañamiento</h3>
+          <p>Un lugar donde puedes preguntar sin pena y recibir apoyo de personas que ya lo han recorrido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;">
+    <div class="wrap">
+      <h2>Cómo empezar</h2>
+      <ol class="steps">
+        <li><strong>Cuéntanos qué vendes</strong>Producto o servicio, dónde lo vendes y desde cuándo.</li>
+        <li><strong>Define tu idea de emprendimiento</strong>Qué quieres que sea tu negocio dentro de uno o dos años.</li>
+        <li><strong>Revisa los requisitos básicos</strong>Registro, impuestos y permisos según tu actividad y ciudad.</li>
+        <li><strong>Busca tu primer espacio</strong>Ferias, mercados y puntos de venta para validar tu producto.</li>
+        <li><strong>Crece con apoyo</strong>Seguimiento, consejos y una comunidad de emprendedores que empezaron igual que tú.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="places">
+    <div class="wrap">
+      <h2>Lugares de referencia</h2>
+      <ul>
+        <li><strong>Bogotá</strong><br>Espacios de comercio y ferias para pequeños emprendedores.</li>
+        <li><strong>La Vega (Cundinamarca)</strong><br>Ferias como la Feria de la Mujer, donde se puede vender y empezar a darse a conocer.</li>
+        <li><strong>Otras ciudades</strong><br>La ruta es parecida; consultamos contigo según tu lugar.</li>
+      </ul>
+      <p class="nota" style="margin-top:14px;">Información orientativa. Verifica fechas, requisitos y ubicaciones antes de asistir.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto">
+    <div class="wrap">
+      <h2>¿Empezamos?</h2>
+      <p>Escríbenos y cuéntanos tu caso. Te orientamos según tu situación.</p>
+      <a class="btn btn-dark" href="#">Contactar (pendiente de configurar)</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>De la venta informal al emprendimiento · Colombia</p>
+  </footer>
+
+</body>
+</html>
